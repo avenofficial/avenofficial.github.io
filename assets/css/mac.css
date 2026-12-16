@@ -1,0 +1,36 @@
+.mac-download{border:1px solid #6c91cd;background:linear-gradient(115deg,#18375c,#382e65);color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.mac-download:hover{border-color:#86eeff}
+.mac-choice{color:#eef5ff;background:radial-gradient(ellipse at 100% 0,#302959,transparent 58%),#0c152c;border:1px solid #465e91;border-radius:22px;width:min(490px,92vw);max-height:90dvh;padding:clamp(19px,5vw,32px);box-shadow:0 25px 100px #0009;overflow:auto;margin:auto}
+.mac-choice::backdrop{background:#030818cc;backdrop-filter:blur(7px)}
+.mac-choice h2{font-size:clamp(1.55rem,4vw,2rem);letter-spacing:-.04em;margin:16px 0 10px}
+.mac-choice p{font-size:.96rem;line-height:1.55;color:#c4d2ec;margin:0 0 20px}
+.mac-choice header{display:flex;align-items:center;justify-content:space-between;color:#88eeff;font-size:.78rem;letter-spacing:.1em;font-weight:700}
+.mac-choice header button{border:1px solid #50638a;color:white;background:#14213a;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:22px}
+.mac-choice :is(a,.mac-chip){display:flex;align-items:center;gap:14px;padding:17px 14px;border:1px solid #3e537a;border-radius:14px;color:#fff;text-decoration:none;background:#142441;margin:11px 0}
+.mac-choice :is(a,.mac-chip):hover,.mac-choice :is(a,.mac-chip):focus-visible{background:#1b3358;border-color:#76dff7}
+.mac-choice a svg{flex:none;color:#80deff}
+.mac-choice strong,.mac-choice small{display:block}
+.mac-choice strong{font-size:1.09rem}
+.mac-choice small{color:#bed1f3;font-size:.88rem;margin-top:3px}
+.mac-choice .mac-note{font-size:.85rem;margin:18px 0 0;color:#ced7ed}
+.mac-release{margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.mac-release .badge{color:#8ce7ff}
+@media(prefers-reduced-motion:no-preference){
+ .mac-choice[open]{animation:drift-in .46s cubic-bezier(.16,.76,.22,1)}
+ .mac-choice[open]::backdrop{animation:shade .35s}
+ .mac-choice :is(a,.mac-chip){transition:background .3s,border-color .3s,transform .3s}
+ .mac-choice :is(a,.mac-chip):hover{transform:translateY(-2px)}
+}
+@media(max-width:520px){.hero .actions .button{width:min(100%,300px)}}
+
+.mac-choice [hidden]{display:none}
+.mac-choice .mac-chip{font:inherit;text-align:left;width:100%;cursor:pointer;justify-content:space-between}
+.mac-chip>span:last-child{font-size:1.55rem;color:#88eeff}
+.mac-choice .mac-back{background:transparent;color:#88eeff;padding:10px 0;border:none;font:inherit;cursor:pointer}
+.mac-choice .mac-back:hover{text-decoration:underline}
+#mac-format-heading{margin-top:4px;outline:none}
+.mac-choice #mac-help strong{display:inline}
+@media(prefers-reduced-motion:no-preference){
+ #mac-formats:not([hidden]),#mac-chips:not([hidden]){animation:mac-step .38s cubic-bezier(.22,.75,.22,1)}
+ @keyframes mac-step{from{opacity:0;transform:translateY(12px)}}
+}
