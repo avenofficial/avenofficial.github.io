@@ -1,2 +1,2 @@
-# avendns.github.io
-Official website for Aven DNS — Your network. Your control.
+# avenofficial.github.io
+Official website for Aven — Your network. Your control.
