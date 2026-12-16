@@ -234,3 +234,17 @@ code{overflow-wrap:anywhere;word-break:break-word}
     details[open] p{animation:none}
   }
 }
+/* Aven 3 • DNS and Gaming */
+body{background-color:#060914;background-image:radial-gradient(ellipse at 0 0,#073575,transparent 58%),radial-gradient(ellipse at 100% 0,#661226,transparent 58%);background-attachment:fixed}
+.glass-backdrop .glass-stage,.glass-backdrop .glasswave{background-blend-mode:color,normal;background-image:linear-gradient(110deg,#007aff 35%,#ed142c 67%),url('../images/glass-stage.webp')}
+.glass-backdrop .glasswave{background-image:linear-gradient(70deg,#007aff 36%,#ed142c 66%),url('../images/glasswave.webp')}
+.glass-backdrop::after{background:linear-gradient(90deg,#006eff29,transparent 45%,#ff102528),linear-gradient(#05081755,#05081799)}
+.hero h1 .blue-title,.hero h1 em{background:linear-gradient(110deg,#eefaff,#58acff);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero h1 em{background-image:linear-gradient(105deg,#ffdfdc,#ff445a)}
+.glass-home .showcase-bg,.inner-hero{background:linear-gradient(115deg,#062a55aa,#060918cc 52%,#500b1e99)}
+body .top{background:#060a16ed;border-bottom:1px solid #ffffff20}
+body .primary{background:linear-gradient(115deg,#0755c7,#174ba5);color:white;box-shadow:0 6px 26px #006aff38}
+.tabs button[aria-selected=true]{background:#114f9f;color:white}
+.tabs button[data-page=gaming][aria-selected=true]{background:#a81731}
+::selection{background:#ab2044;color:white}
+@media(forced-colors:active){.hero h1 span.blue-title,.hero h1 em{-webkit-text-fill-color:currentColor;color:CanvasText}}
