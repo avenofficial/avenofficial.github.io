@@ -82,8 +82,8 @@
       opener = button;
       const isHero = button.dataset.expand === 'hero';
       const source = isHero ? document.querySelector('.hero-media figure > img') : document.getElementById('showcase-image');
-      heading.textContent = isHero ? 'Choose a space · Aven' :
-        document.getElementById('screen-title').textContent + ' · Aven';
+      heading.textContent = isHero ? 'Choose a space Â· Aven' :
+        document.getElementById('screen-title').textContent + ' Â· Aven';
       full.src = source.currentSrc || source.src;
       full.alt = source.alt;
       imageDialog.showModal();
@@ -96,7 +96,7 @@
 
   const tabs = Array.from(document.querySelectorAll('[role=tab]'));
   if (!tabs.length) return;
-  const screens = [["dashboard","Dashboard","See your active resolver, connection status, and recent benchmarks in one place."],["explorer","DNS Explorer","Compare saved response times and reliability, favorite providers, and benchmark your own DNS."],["monitor","Live Monitor","Review DNS and router measurements over time. Pause monitoring whenever you need to."],["traffic","Network Usage","Start an optional Windows capture to review upload, download, and session totals by application."],["gaming","3D Aim Trainer","Choose from five exercises, adjust sensitivity and track your accuracy over time."],["diagnostics","Diagnostics","Check whether your resolver responds, your router answers, and an HTTPS endpoint is reachable."],["profiles","Network Profiles","Review saved samples and benchmarks for the selected connection."],["settings","Settings","Manage startup, monitoring intervals, budgets, recovery and preferences."]];
+  const screens = [["gaming", "3D Aim Trainer", "Choose an exercise, set your sensitivity and practice in the first-person arena."], ["finder", "Game Finder", "Browse Steam results with cover art and US prices. Scroll for more matches."], ["roblox", "Roblox", "Explore Roblox experiences by genre, server size and intensity."], ["launcher", "Game Launcher", "Scan your installed library or add a local game. Steam and Epic may still require sign-in."], ["explorer", "DNS Explorer", "Compare providers and test how quickly they respond on your connection."], ["monitor", "Live Monitor", "Track DNS response times, router latency and failed checks over time."], ["traffic", "Network Usage", "See which Windows apps are sending and receiving data while capture is running."], ["speed", "Speed Test", "Measure download and upload speeds until you stop the test."], ["diagnostics", "Diagnostics", "Check your DNS resolver, router and HTTPS connectivity."], ["settings", "DNS Settings", "Adjust monitoring, startup and recovery preferences."]];
   const original = document.getElementById('showcase-image');
   const panel = document.getElementById('screen-panel');
   const title = document.getElementById('screen-title');
@@ -109,7 +109,7 @@
       if (warmed.has(i) || navigator.connection?.saveData) return;
       const img = new Image();
       warmed.set(i, img);
-      img.src = new URL(screens[i][0] + (screens[i][0]==='gaming'?'.png':'.webp'), original.src).href;
+      img.src = new URL('v3-'+screens[i][0]+'.webp', original.src).href;
     };
     tab.addEventListener('pointerenter', warm);
     tab.addEventListener('focus', warm);
@@ -137,7 +137,7 @@
     if (focus) tabs[index].focus();
     panel.setAttribute('aria-labelledby', tabs[index].id);
 
-    const asset = new URL(key + (key==='gaming'?'.png':'.webp'), imageBase).href;
+    const asset = new URL('v3-'+key+'.webp', imageBase).href;
     if (original.src === asset) { title.textContent = name; description.textContent = text; return; }
     const preload = new Image();
     preload.onload = () => {
@@ -167,7 +167,7 @@
           {duration:740,delay:90,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'});
       }
       original.src = asset;
-      original.alt = 'Aven ' + name + ' with demonstration data';
+      original.alt = 'Aven ' + name;
     };
     preload.onerror = () => {
       if (request !== pending) return;
