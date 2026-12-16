@@ -82,8 +82,8 @@
       opener = button;
       const isHero = button.dataset.expand === 'hero';
       const source = isHero ? document.querySelector('.hero-media figure > img') : document.getElementById('showcase-image');
-      heading.textContent = isHero ? 'Dashboard · Aven DNS Aurora' :
-        document.getElementById('screen-title').textContent + ' · Aven DNS Aurora';
+      heading.textContent = isHero ? 'Dashboard · Aven' :
+        document.getElementById('screen-title').textContent + ' · Aven';
       full.src = source.currentSrc || source.src;
       full.alt = source.alt;
       imageDialog.showModal();
@@ -167,7 +167,7 @@
           {duration:740,delay:90,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'});
       }
       original.src = asset;
-      original.alt = 'Aven DNS ' + name + ' with demonstration data';
+      original.alt = 'Aven ' + name + ' with demonstration data';
     };
     preload.onerror = () => {
       if (request !== pending) return;

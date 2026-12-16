@@ -5,8 +5,8 @@
   input.addEventListener('change', async () => {
     const file = input.files[0];
     if (!file) return;
-    if (file.size !== 60509266) {
-      status.textContent = 'Different file size. This is not the published 2.7.1 installer. Do not run it.';
+    if (file.size !== 60419386) {
+      status.textContent = 'Different file size. This is not the published 2.7.3 installer. Do not run it.';
       return;
     }
     input.disabled = true;
@@ -15,7 +15,7 @@
       const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
       const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
       status.textContent = hex === expected.toLowerCase()
-        ? 'Matches the published 2.7.1 file. This checks file integrity only. The installer is unsigned.'
+        ? 'Matches the published 2.7.3 file. This checks file integrity only. The installer is unsigned.'
         : 'Checksum mismatch. Do not run this file.';
     } catch {
       status.textContent = 'Could not verify the file. Check its SHA-256 manually.';
