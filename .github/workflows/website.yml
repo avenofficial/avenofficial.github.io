@@ -17,4 +17,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 .github/check_site.py
+        env:
+          AVEN_CI_TOKEN: ${{ github.token }}
       - run: for file in assets/js/*.js; do node --check "$file" || exit 1; done

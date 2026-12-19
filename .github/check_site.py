@@ -2,7 +2,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
+import os
 import json
 import re
 import sys
@@ -83,7 +84,10 @@ for link in sorted(downloads):
         continue
     api = "https://api.github.com/repos" + repo + "/releases/tags/" + tag
     if api not in releases:
-        with urlopen(api, timeout=25) as response:
+        request = Request(api)
+        if token := os.getenv("AVEN_CI_TOKEN"):
+            request.add_header("Authorization", "Bearer " + token)
+        with urlopen(request, timeout=25) as response:
             releases[api] = {a["browser_download_url"]: a for a in json.load(response)["assets"]}
     item = releases[api].get(link)
     if not item or item["state"] != "uploaded":

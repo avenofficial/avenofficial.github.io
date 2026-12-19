@@ -90,7 +90,10 @@
       close.focus();
     }));
     close.addEventListener('click', () => imageDialog.close());
-    imageDialog.addEventListener('close', () => opener?.focus());
+    imageDialog.addEventListener('close', () => {
+      // A delayed close event must not steal focus from the next interaction.
+      if (!imageDialog.open && document.activeElement === document.body) opener?.focus();
+    });
     imageDialog.addEventListener('click', event => { if (event.target === imageDialog) imageDialog.close(); });
   }
 
