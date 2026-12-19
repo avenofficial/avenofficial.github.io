@@ -1,0 +1,18 @@
+.aven-community {
+  margin-block: clamp(42px, 6vw, 88px) 0;
+  padding: clamp(24px, 5vw, 66px);
+  border-radius: 28px;
+  border: 1px solid #aebfe733;
+  background: radial-gradient(ellipse at 100% 100%, #9d143747, transparent 54%), linear-gradient(110deg, #082755ee, #080c19f7 65%);
+}
+.aven-community h2 {margin: 10px 0 14px; font-size: clamp(2.1rem, 5vw, 4.3rem); line-height: 1.05; letter-spacing: -.045em}
+.aven-community p {color: #c9d6ee; line-height: 1.55}
+.aven-community div:last-child {display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+.aven-community a {padding: 14px 19px; border: 1px solid #b1c9ff4d; background: #101b32; color:white; border-radius:14px; font-weight:600}
+.aven-community a:first-child {background:#155abb}
+.aven-community a:hover,.aven-community a:focus-visible {border-color:#b7e0ff; background:#163a76}
+@media (prefers-reduced-motion:no-preference) {
+  .aven-community a {transition: background-color .22s, border-color .22s, transform .22s}
+  .aven-community a:hover {transform:translateY(-3px)}
+}
+@media(max-width:600px){.aven-community a {width:100%;text-align:center}}
