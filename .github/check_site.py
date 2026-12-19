@@ -69,7 +69,9 @@ for source, ref in links:
     if url.hostname != "avenofficial.github.io":
         continue
     target = url.path.lstrip("/") + ("index.html" if url.path.endswith("/") else "")
-    if not (root / target).is_file() or (url.fragment and url.fragment not in ids.get(target, set())):
+    resource = root / target
+    if (not resource.is_file() or resource.stat().st_size == 0
+            or (url.fragment and url.fragment not in ids.get(target, set()))):
         errors.append(f"{source}: broken reference {ref}")
 
 if len(cards) < 2 or len(downloads) < 6:

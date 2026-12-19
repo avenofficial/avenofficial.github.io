@@ -14,7 +14,7 @@
       const ext = link.dataset.format;
       link.href = chip.dataset[ext];
       link.download = link.href.split('/').pop();
-      link.setAttribute('aria-label', 'Download ' + link.querySelector('strong').textContent + ' for ' + label);
+      link.setAttribute('aria-describedby', 'mac-format-heading');
     }
     chips.hidden = true;
     formats.hidden = false;

@@ -1,0 +1,24 @@
+.help{max-width:880px;margin:0 auto 48px}
+.help #tools{padding:clamp(18px,4vw,36px);background:radial-gradient(ellipse at 100% 100%,#77143766,transparent 58%),linear-gradient(130deg,#112e57,#090e1f);border:1px solid #415279;border-radius:26px;margin:0 0 24px}
+.help label{display:block;font-weight:650;font-size:1.2rem;margin-bottom:12px}
+.help input{display:block;width:100%;padding:16px;background:#070e20;color:white;border:1px solid #63769a;border-radius:14px;font:inherit}
+.help input::placeholder{color:#bdcbe2}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.help button{color:white;border-radius:24px;padding:10px 18px;font:inherit;background:#142039;border:1px solid #536385;min-height:44px;cursor:pointer}
+.help button[aria-pressed=true]{background:#d3eaff;color:#081327}
+.help button:hover{border-color:white}
+#matches{color:#c6d6ef;margin:0}
+#reset{margin-top:14px}
+.guides details{scroll-margin-top:100px;border-bottom:1px solid #36465f;padding:0 6px}
+.guides summary{position:relative;display:block;padding:20px 36px 20px 0;cursor:pointer;font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.35;list-style:none}
+.guides summary::-webkit-details-marker{display:none}
+.guides summary:after{content:'+';position:absolute;right:5px;top:30%;font-size:26px}
+.guides details[open] summary:after{content:'−'}
+.guides summary small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#9bcaff;margin-bottom:7px}
+.guides [data-group=Gaming] summary small{color:#ffa7b5}
+.guides p{line-height:1.7;color:#d0def5;margin:0 0 12px}
+.guides a{color:#a7daff;text-decoration:underline;text-underline-offset:4px}
+.guides details>a{display:inline-block;margin-bottom:24px}
+.help [hidden]{display:none}
+.help :focus-visible{outline:3px solid #96dcff;outline-offset:3px}
+@media(max-width:520px){.filters{display:grid;grid-template-columns:1fr 1fr}.filters button{padding-inline:6px}}
