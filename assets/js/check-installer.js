@@ -1,12 +1,13 @@
 (() => {
   const input = document.getElementById('installer-file');
   const status = document.getElementById('check-result');
-  const expected = document.querySelector('[data-installer-hash]').textContent.trim();
   input.addEventListener('change', async () => {
     const file = input.files[0];
+    status.textContent = '';
     if (!file) return;
-    if (file.size !== 60333031) {
-      status.textContent = 'Different file size. This is not the published 3.0.0-beta.1 installer. Do not run it.';
+    const matches = [...document.querySelectorAll('.editions article')].filter(card => Number(card.dataset.size) === file.size);
+    if (!matches.length) {
+      status.textContent = 'File size differs from both published Windows installers. Do not run this file.';
       return;
     }
     input.disabled = true;
@@ -14,8 +15,9 @@
     try {
       const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
       const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-      status.textContent = hex === expected.toLowerCase()
-        ? 'Matches the published 3.0.0-beta.1 file. This checks file integrity only. The installer is unsigned.'
+      const match = matches.find(card => card.querySelector('code').textContent.trim().toLowerCase() === hex);
+      status.textContent = match
+        ? 'Matches the published ' + match.dataset.version + ' file. This checks file integrity only. The installer is unsigned.'
         : 'Checksum mismatch. Do not run this file.';
     } catch {
       status.textContent = 'Could not verify the file. Check its SHA-256 manually.';

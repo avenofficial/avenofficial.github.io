@@ -16,3 +16,11 @@
   .aven-community a:hover {transform:translateY(-3px)}
 }
 @media(max-width:600px){.aven-community a {width:100%;text-align:center}}
+#community{scroll-margin-top:100px}
+.trial{min-width:0;border:0;padding:0;margin:24px 0}
+.trial legend{font-weight:700;font-size:1.2rem}
+.trial label{display:flex;align-items:flex-start;gap:14px;cursor:pointer;color:#c5d6ef;line-height:1.5;padding:16px 0;border-bottom:1px solid #aecaff30}
+.trial input{flex:none;width:21px;height:21px;accent-color:#79dafa}
+.trial strong{display:block;color:white}
+.trial input:checked+span strong,.trial output{color:#86e6ff}
+.trial output{display:block;margin-top:16px}
