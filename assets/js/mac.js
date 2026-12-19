@@ -12,8 +12,7 @@
     formats.querySelector('h2').textContent = label;
     for (const link of formats.querySelectorAll('a')) {
       const ext = link.dataset.format;
-      const source = ext === 'dmg' ? chip.dataset.zip.replace('mac-v3.0.0-beta.1/Aven-Mac-', 'mac-v2.7.1-preview.1/Aven-DNS-Mac-') : chip.dataset.zip;
-      link.href = source.replace(/\.zip$/, '.' + ext);
+      link.href = chip.dataset[ext];
       link.download = link.href.split('/').pop();
       link.setAttribute('aria-label', 'Download ' + link.querySelector('strong').textContent + ' for ' + label);
     }
